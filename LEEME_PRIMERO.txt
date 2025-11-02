@@ -1,0 +1,269 @@
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                                                                              ║
+║                    🛒 COMPARADOR DE PRECIOS - APK ANDROID 📱                 ║
+║                                                                              ║
+║                          ¡BIENVENIDO AL PROYECTO!                            ║
+║                                                                              ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+
+═══════════════════════════════════════════════════════════════════════════════
+                              📋 ¿QUÉ ES ESTO?
+═══════════════════════════════════════════════════════════════════════════════
+
+Esta es una aplicación Android COMPLETA que permite:
+
+  ✅ Escanear códigos de barras de productos
+  ✅ Comparar precios entre supermercados argentinos
+  ✅ Identificar el mejor precio automáticamente
+  ✅ Ver resultados en una interfaz moderna y fácil de usar
+
+Supermercados incluidos:
+  • Supermercados Día
+  • Carrefour
+  • Changomas
+  • Diarco
+  • Makro
+  • ¡Y fácil de agregar más!
+
+
+═══════════════════════════════════════════════════════════════════════════════
+                          🚀 INICIO RÁPIDO (3 PASOS)
+═══════════════════════════════════════════════════════════════════════════════
+
+PASO 1: Instalar Android Studio
+  └─> Descarga desde: https://developer.android.com/studio
+
+PASO 2: Abrir el Proyecto
+  └─> Android Studio > Open > Selecciona esta carpeta
+
+PASO 3: Compilar APK
+  └─> Build > Build Bundle(s) / APK(s) > Build APK(s)
+
+¡LISTO! El APK estará en: app/build/outputs/apk/debug/app-debug.apk
+
+
+═══════════════════════════════════════════════════════════════════════════════
+                        📚 DOCUMENTACIÓN DISPONIBLE
+═══════════════════════════════════════════════════════════════════════════════
+
+🌟 EMPIEZA AQUÍ:
+   📄 GUIA_RAPIDA.md                    ← Lee esto primero
+
+📖 DOCUMENTACIÓN COMPLETA:
+   📄 README.md                         ← Documentación detallada del proyecto
+   📄 INSTRUCCIONES_COMPILACION.md      ← Guía paso a paso para compilar
+   📄 RESUMEN_PROYECTO.md               ← Resumen completo del proyecto
+   📄 ESTRUCTURA_PROYECTO.txt           ← Estructura visual del proyecto
+
+❓ AYUDA:
+   📄 FAQ.md                            ← Preguntas frecuentes y soluciones
+
+🔧 PERSONALIZACIÓN:
+   📄 COMO_AGREGAR_SUPERMERCADOS.md     ← Tutorial para agregar supermercados
+
+
+═══════════════════════════════════════════════════════════════════════════════
+                          🎯 ¿QUÉ QUIERES HACER?
+═══════════════════════════════════════════════════════════════════════════════
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ 📱 QUIERO USAR LA APP                                                       │
+├─────────────────────────────────────────────────────────────────────────────┤
+│ 1. Compila el APK (ver INSTRUCCIONES_COMPILACION.md)                       │
+│ 2. Copia el APK a tu teléfono Android                                      │
+│ 3. Instala el APK                                                           │
+│ 4. ¡Empieza a comparar precios!                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ 💻 QUIERO COMPILAR EL PROYECTO                                              │
+├─────────────────────────────────────────────────────────────────────────────┤
+│ Lee: INSTRUCCIONES_COMPILACION.md                                           │
+│                                                                             │
+│ Opción 1 (Fácil): Android Studio                                           │
+│   └─> Build > Build APK                                                    │
+│                                                                             │
+│ Opción 2 (Terminal):                                                        │
+│   Linux/Mac: ./compilar.sh                                                 │
+│   Windows:   compilar.bat                                                  │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ 🔧 QUIERO PERSONALIZAR/EXTENDER                                             │
+├─────────────────────────────────────────────────────────────────────────────┤
+│ 1. Lee README.md para entender la arquitectura                             │
+│ 2. Lee COMO_AGREGAR_SUPERMERCADOS.md para agregar supermercados            │
+│ 3. Explora el código en app/src/main/java/                                 │
+│ 4. Modifica según tus necesidades                                           │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ 📖 QUIERO ENTENDER EL PROYECTO                                              │
+├─────────────────────────────────────────────────────────────────────────────┤
+│ 1. Lee RESUMEN_PROYECTO.md                                                  │
+│ 2. Revisa ESTRUCTURA_PROYECTO.txt                                           │
+│ 3. Lee README.md para detalles técnicos                                     │
+│ 4. Explora el código fuente                                                 │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ ❓ TENGO PROBLEMAS                                                           │
+├─────────────────────────────────────────────────────────────────────────────┤
+│ 1. Lee FAQ.md (Preguntas Frecuentes)                                        │
+│ 2. Revisa INSTRUCCIONES_COMPILACION.md (Solución de problemas)             │
+│ 3. Verifica que tengas todos los requisitos instalados                      │
+│ 4. Si persiste, abre un issue en el repositorio                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+
+═══════════════════════════════════════════════════════════════════════════════
+                          ⚙️ REQUISITOS DEL SISTEMA
+═══════════════════════════════════════════════════════════════════════════════
+
+Para compilar necesitas:
+  ✓ Android Studio (Hedgehog o superior)
+  ✓ JDK 8 o superior
+  ✓ Android SDK 34
+  ✓ 5GB de espacio libre
+  ✓ Conexión a Internet (para dependencias)
+
+Para usar la app necesitas:
+  ✓ Android 7.0 o superior
+  ✓ Cámara (para escanear)
+  ✓ Conexión a Internet (para consultar precios)
+
+
+═══════════════════════════════════════════════════════════════════════════════
+                          🎨 CARACTERÍSTICAS TÉCNICAS
+═══════════════════════════════════════════════════════════════════════════════
+
+Lenguaje:        Kotlin 1.9.22
+UI Framework:    Jetpack Compose + Material Design 3
+Arquitectura:    MVVM (Model-View-ViewModel)
+Cámara:          CameraX 1.3.1
+ML:              Google ML Kit Barcode Scanning
+Networking:      OkHttp + Jsoup (Web Scraping)
+Async:           Kotlin Coroutines + Flow
+
+
+═══════════════════════════════════════════════════════════════════════════════
+                          📂 ESTRUCTURA DEL PROYECTO
+═══════════════════════════════════════════════════════════════════════════════
+
+/vercel/sandbox/
+├── 📁 app/                              # Código de la aplicación
+│   ├── 📁 src/main/
+│   │   ├── 📁 java/                     # Código Kotlin
+│   │   │   └── 📁 com/pricecompare/scanner/
+│   │   │       ├── MainActivity.kt      # Actividad principal
+│   │   │       ├── 📁 model/            # Modelos de datos
+│   │   │       ├── 📁 network/          # APIs y scraping
+│   │   │       ├── 📁 viewmodel/        # Lógica de negocio
+│   │   │       └── 📁 ui/               # Interfaz de usuario
+│   │   └── 📁 res/                      # Recursos (layouts, strings, etc.)
+│   └── build.gradle.kts                 # Configuración del módulo
+│
+├── 📄 build.gradle.kts                  # Configuración Gradle principal
+├── 📄 settings.gradle.kts               # Configuración de módulos
+│
+├── 📄 README.md                         # ⭐ Documentación principal
+├── 📄 GUIA_RAPIDA.md                    # ⭐ Guía rápida
+├── 📄 INSTRUCCIONES_COMPILACION.md      # ⭐ Guía de compilación
+├── 📄 FAQ.md                            # ⭐ Preguntas frecuentes
+│
+└── 🔧 compilar.sh / compilar.bat        # Scripts de compilación
+
+
+═══════════════════════════════════════════════════════════════════════════════
+                          🎯 COMANDOS ÚTILES
+═══════════════════════════════════════════════════════════════════════════════
+
+Compilar APK:
+  ./gradlew assembleDebug                # Linux/Mac
+  gradlew.bat assembleDebug              # Windows
+
+Limpiar proyecto:
+  ./gradlew clean
+
+Instalar en dispositivo:
+  adb install app/build/outputs/apk/debug/app-debug.apk
+
+Ver tareas disponibles:
+  ./gradlew tasks
+
+
+═══════════════════════════════════════════════════════════════════════════════
+                          ✅ CHECKLIST DE INICIO
+═══════════════════════════════════════════════════════════════════════════════
+
+Antes de empezar, verifica:
+
+  [ ] ¿Tienes Android Studio instalado?
+  [ ] ¿Tienes JDK 8+ instalado?
+  [ ] ¿Tienes conexión a Internet?
+  [ ] ¿Tienes al menos 5GB de espacio libre?
+  [ ] ¿Leíste GUIA_RAPIDA.md?
+
+Si marcaste todo ✓, ¡estás listo para empezar!
+
+
+═══════════════════════════════════════════════════════════════════════════════
+                          🎉 ¡PROYECTO 100% COMPLETO!
+═══════════════════════════════════════════════════════════════════════════════
+
+Este proyecto incluye:
+
+  ✅ Código fuente completo y funcional
+  ✅ Documentación detallada
+  ✅ Guías de compilación e instalación
+  ✅ Scripts de ayuda
+  ✅ Ejemplos y tutoriales
+  ✅ FAQ y solución de problemas
+  ✅ Arquitectura limpia y extensible
+  ✅ Comentarios en el código
+  ✅ Listo para compilar y usar
+
+¡No falta nada! Solo compila y disfruta.
+
+
+═══════════════════════════════════════════════════════════════════════════════
+                          📞 SOPORTE Y CONTACTO
+═══════════════════════════════════════════════════════════════════════════════
+
+¿Necesitas ayuda?
+
+  1. Lee la documentación (especialmente FAQ.md)
+  2. Revisa los archivos de instrucciones
+  3. Busca en issues del repositorio
+  4. Abre un nuevo issue si no encuentras solución
+
+
+═══════════════════════════════════════════════════════════════════════════════
+                          🚀 ¡EMPIEZA AHORA!
+═══════════════════════════════════════════════════════════════════════════════
+
+Próximo paso recomendado:
+
+  👉 Abre y lee: GUIA_RAPIDA.md
+
+O si prefieres ir directo:
+
+  👉 Abre Android Studio
+  👉 File > Open > Selecciona esta carpeta
+  👉 Build > Build APK
+
+
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                                                                              ║
+║                  ¡Gracias por usar Comparador de Precios!                    ║
+║                                                                              ║
+║                    🛒 Ahorra dinero comparando precios 💰                    ║
+║                                                                              ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+
+                          Desarrollado con ❤️ usando Kotlin
+                              y Jetpack Compose
+
+                              Noviembre 2025

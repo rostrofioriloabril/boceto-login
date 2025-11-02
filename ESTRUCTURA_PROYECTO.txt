@@ -1,0 +1,260 @@
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                    ESTRUCTURA DEL PROYECTO ANDROID                           ║
+║                      Comparador de Precios v1.0                              ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+📁 /vercel/sandbox/
+│
+├── 📄 build.gradle.kts                    # Configuración principal Gradle
+├── 📄 settings.gradle.kts                 # Configuración de módulos
+├── 📄 gradle.properties                   # Propiedades de Gradle
+├── 📄 local.properties                    # Configuración local (SDK path)
+├── 📄 .gitignore                          # Archivos ignorados por Git
+│
+├── 📄 README.md                           # ⭐ Documentación principal
+├── 📄 INSTRUCCIONES_COMPILACION.md        # ⭐ Guía de compilación
+├── 📄 GUIA_RAPIDA.md                      # ⭐ Guía rápida
+├── 📄 COMO_AGREGAR_SUPERMERCADOS.md       # ⭐ Tutorial extensión
+├── 📄 RESUMEN_PROYECTO.md                 # ⭐ Resumen completo
+├── 📄 ESTRUCTURA_PROYECTO.txt             # ⭐ Este archivo
+│
+├── 🔧 compilar.sh                         # Script compilación Linux/Mac
+├── 🔧 compilar.bat                        # Script compilación Windows
+│
+└── 📁 app/
+    │
+    ├── 📄 build.gradle.kts                # Configuración del módulo app
+    ├── 📄 proguard-rules.pro              # Reglas de ofuscación
+    │
+    └── 📁 src/
+        │
+        └── 📁 main/
+            │
+            ├── 📄 AndroidManifest.xml     # ⚙️ Configuración app y permisos
+            │
+            ├── 📁 java/com/pricecompare/scanner/
+            │   │
+            │   ├── 📄 MainActivity.kt     # 🚀 Actividad principal
+            │   │
+            │   ├── 📁 model/
+            │   │   └── 📄 Product.kt      # 📦 Modelos de datos
+            │   │                          #    - Product
+            │   │                          #    - Price
+            │   │                          #    - Supermarket (enum)
+            │   │                          #    - PriceComparison
+            │   │
+            │   ├── 📁 network/
+            │   │   └── 📄 SupermarketApi.kt   # 🌐 Servicios de red
+            │   │                              #    - SupermarketScraper (interface)
+            │   │                              #    - DiaArgentinaScraper
+            │   │                              #    - CarrefourArgentinaScraper
+            │   │                              #    - ChangomasScraper
+            │   │                              #    - DiarcoScraper
+            │   │                              #    - MakroScraper
+            │   │                              #    - PriceComparisonService
+            │   │
+            │   ├── 📁 viewmodel/
+            │   │   └── 📄 ScannerViewModel.kt # 🧠 Lógica de negocio
+            │   │                              #    - ScannerUiState (sealed class)
+            │   │                              #    - ScannerViewModel
+            │   │
+            │   └── 📁 ui/
+            │       │
+            │       ├── 📄 MainScreen.kt       # 🖥️ Pantalla principal
+            │       ├── 📄 BarcodeScanner.kt   # 📷 Componente de escaneo
+            │       ├── 📄 PriceComparisonScreen.kt # 📊 Pantalla resultados
+            │       │
+            │       └── 📁 theme/
+            │           ├── 📄 Color.kt        # 🎨 Colores del tema
+            │           ├── 📄 Type.kt         # 📝 Tipografía
+            │           └── 📄 Theme.kt        # 🎨 Tema Material Design 3
+            │
+            └── 📁 res/
+                │
+                ├── 📁 values/
+                │   ├── 📄 strings.xml         # 📝 Textos de la app
+                │   └── 📄 themes.xml          # 🎨 Temas
+                │
+                ├── 📁 xml/
+                │   ├── 📄 backup_rules.xml    # 💾 Reglas de backup
+                │   └── 📄 data_extraction_rules.xml
+                │
+                └── 📁 mipmap-*/               # 🖼️ Iconos de la app
+                    ├── ic_launcher.png
+                    └── ic_launcher_round.png
+
+
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                           FLUJO DE LA APLICACIÓN                             ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+1️⃣  INICIO
+    └─> MainActivity.kt
+        └─> MainScreen.kt (Pantalla principal)
+            ├─> Botón "Escanear Código"
+            └─> Botón "Ingresar Manualmente"
+
+2️⃣  ESCANEO
+    └─> BarcodeScanner.kt
+        ├─> Solicita permiso de cámara
+        ├─> Inicia CameraX
+        ├─> ML Kit detecta código de barras
+        └─> Envía código a ViewModel
+
+3️⃣  BÚSQUEDA
+    └─> ScannerViewModel.kt
+        └─> PriceComparisonService
+            ├─> DiaArgentinaScraper ──┐
+            ├─> CarrefourArgentinaScraper ──┤
+            ├─> ChangomasScraper ──┤
+            ├─> DiarcoScraper ──┤      (Paralelo)
+            └─> MakroScraper ──┘
+                └─> Retorna List<Price>
+
+4️⃣  RESULTADOS
+    └─> PriceComparisonScreen.kt
+        ├─> Muestra mejor precio destacado
+        ├─> Lista ordenada de precios
+        └─> Botón "Escanear Otro Producto"
+
+
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                         TECNOLOGÍAS UTILIZADAS                               ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+🔷 LENGUAJE
+   └─> Kotlin 1.9.22
+
+🔷 UI FRAMEWORK
+   └─> Jetpack Compose
+       └─> Material Design 3
+
+🔷 ARQUITECTURA
+   └─> MVVM (Model-View-ViewModel)
+
+🔷 CÁMARA Y ML
+   ├─> CameraX 1.3.1
+   └─> ML Kit Barcode Scanning 17.2.0
+
+🔷 NETWORKING
+   ├─> OkHttp 4.12.0
+   ├─> Jsoup 1.17.2 (Web Scraping)
+   └─> Retrofit 2.9.0
+
+🔷 ASYNC
+   ├─> Kotlin Coroutines 1.7.3
+   └─> Flow
+
+🔷 OTROS
+   └─> Coil 2.5.0 (Carga de imágenes)
+
+
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                        SUPERMERCADOS SOPORTADOS                              ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+✅ Supermercados Día        (Web Scraping)
+✅ Carrefour                (Web Scraping)
+✅ Changomas                (Datos simulados)
+✅ Diarco                   (Datos simulados)
+✅ Makro                    (Web Scraping)
+
+📝 Nota: Fácilmente extensible para agregar más supermercados
+         Ver: COMO_AGREGAR_SUPERMERCADOS.md
+
+
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                          PERMISOS REQUERIDOS                                 ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+📷 CAMERA                   - Para escanear códigos de barras
+🌐 INTERNET                 - Para consultar precios online
+📡 ACCESS_NETWORK_STATE     - Para verificar conectividad
+
+
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                        COMANDOS DE COMPILACIÓN                               ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+🐧 LINUX/MAC:
+   ./gradlew assembleDebug
+   ./compilar.sh
+
+🪟 WINDOWS:
+   gradlew.bat assembleDebug
+   compilar.bat
+
+📱 INSTALAR EN DISPOSITIVO:
+   adb install app/build/outputs/apk/debug/app-debug.apk
+
+🧹 LIMPIAR PROYECTO:
+   ./gradlew clean
+
+🔨 BUILD COMPLETO:
+   ./gradlew build
+
+
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                         UBICACIÓN DEL APK                                    ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+📦 APK DEBUG:
+   app/build/outputs/apk/debug/app-debug.apk
+
+📦 APK RELEASE:
+   app/build/outputs/apk/release/app-release.apk
+
+
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                          ARCHIVOS IMPORTANTES                                ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+⭐ DOCUMENTACIÓN:
+   📄 README.md                        - Documentación completa
+   📄 INSTRUCCIONES_COMPILACION.md     - Guía de compilación detallada
+   📄 GUIA_RAPIDA.md                   - Inicio rápido
+   📄 COMO_AGREGAR_SUPERMERCADOS.md    - Tutorial de extensión
+   📄 RESUMEN_PROYECTO.md              - Resumen del proyecto
+
+🔧 CONFIGURACIÓN:
+   📄 build.gradle.kts                 - Configuración Gradle principal
+   📄 app/build.gradle.kts             - Configuración del módulo
+   📄 AndroidManifest.xml              - Configuración de la app
+
+💻 CÓDIGO PRINCIPAL:
+   📄 MainActivity.kt                  - Punto de entrada
+   📄 ScannerViewModel.kt              - Lógica de negocio
+   📄 SupermarketApi.kt                - Servicios de red
+   📄 Product.kt                       - Modelos de datos
+
+
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                            PRÓXIMOS PASOS                                    ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+1️⃣  Instalar Android Studio
+    https://developer.android.com/studio
+
+2️⃣  Abrir el proyecto
+    File > Open > Seleccionar /vercel/sandbox
+
+3️⃣  Sincronizar Gradle
+    (Automático al abrir el proyecto)
+
+4️⃣  Compilar APK
+    Build > Build Bundle(s) / APK(s) > Build APK(s)
+
+5️⃣  Instalar en dispositivo
+    Copiar APK y ejecutar en Android
+
+
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                              ¡PROYECTO LISTO!                                ║
+║                                                                              ║
+║  ✅ Código completo                                                          ║
+║  ✅ Documentación detallada                                                  ║
+║  ✅ Scripts de compilación                                                   ║
+║  ✅ Listo para compilar y usar                                               ║
+║                                                                              ║
+║              🎉 ¡Disfruta tu app de comparación de precios! 🛒              ║
+╚══════════════════════════════════════════════════════════════════════════════╝

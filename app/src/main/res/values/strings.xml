@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Comparador de Precios</string>
+    <string name="scan_barcode">Escanear Código de Barras</string>
+    <string name="enter_manually">Ingresar Manualmente</string>
+    <string name="comparing_prices">Comparando precios…</string>
+    <string name="no_results">No se encontraron resultados</string>
+    <string name="scan_instruction">Apunta la cámara al código de barras</string>
+    <string name="camera_permission_required">Se requiere permiso de cámara</string>
+    <string name="grant_permission">Otorgar Permiso</string>
+</resources>
